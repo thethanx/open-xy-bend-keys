@@ -17,10 +17,12 @@ is cleared at once.
 
 ## Use it
 
-Select it in the builder's Extensions step, or add it to a build:
+Select it in the builder's Extensions step, or add it to a build with the SDK's
+`pitch-bend` branch:
 
 ```sh
-python ../open-xy/sdk.py build --machine <folder> ... --extension . --stock-os <stock os.ldr> --out <dir>
+git clone --branch pitch-bend https://github.com/thethanx/open-xy.git
+python open-xy/sdk.py build --machine <folder> ... --extension . --stock-os <stock os.ldr> --out <dir>
 ```
 
 `bend_keys` is a build capability, so `sdk.py settings apply` cannot add it to an
@@ -28,8 +30,8 @@ existing image.
 
 ## What it needs
 
-The SDK's `bend_keys` capability: the unit `sdk/platform/opxy-1.2.1/bend_latch.cpp`
-and its two call sites in `extension_stock.cpp`. It is not in the SDK's `staging`
-yet; it comes with the bend keys pull request
-([compare](https://github.com/etcetc000/open-xy/compare/staging...thethanx:pitch-bend?expand=1)).
+The SDK's `bend_keys` capability: the unit
+`sdk/platform/opxy-1.2.1/extension/BendLatch.cpp` and its two call sites in
+`ExtensionStock.cpp`. It is not in the SDK's `staging` yet; the code is on the
+[`pitch-bend` branch](https://github.com/thethanx/open-xy/tree/pitch-bend).
 OS 1.2.1 only.
