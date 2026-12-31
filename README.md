@@ -17,12 +17,12 @@ is cleared at once.
 
 ## Use it
 
-Select it in the builder's Extensions step, or add it to a build with the SDK's
+Until this extension is in the Open-XY catalog, add it to a build with the SDK's
 `pitch-bend` branch:
 
 ```sh
 git clone --branch pitch-bend https://github.com/thethanx/open-xy.git
-python open-xy/sdk.py build --machine <folder> ... --extension . --stock-os <stock os.ldr> --out <dir>
+python open-xy/sdk.py build --machine <folder> ... --extension <path-to-this-repo> --stock-os <stock os.ldr> --out <dir>
 ```
 
 `bend_keys` is a build capability, so `sdk.py settings apply` cannot add it to an
